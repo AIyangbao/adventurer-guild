@@ -10,7 +10,7 @@
 |---|---|---|
 | `user` | 玩家 + 管理员 | 三类角色统一入口 |
 | `adventurer` | 冒险家档案（服务者） | 技能标签、评分、在途单上限 |
-| `category` | 委托分类 | 深渊 / 日常 / 材料 / 咨询 |
+| `category` | 委托分类 | 副本 / 日常 / 材料 / 咨询 |
 | `service_item` | 委托模板（可下单的服务项） | 价格会变，所以订单要存快照 |
 | `commission` | 委托单（核心表） | 状态机 + 超时字段 |
 | `commission_item` | 委托明细 | **价格快照**，不能只存外键 |
@@ -43,10 +43,10 @@ CREATE TABLE `user` (
 CREATE TABLE `adventurer` (
   `id`               BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
   `user_id`          BIGINT UNSIGNED NOT NULL,
-  `game_uid`         VARCHAR(20)  NOT NULL COMMENT '原神 UID',
-  `server`           VARCHAR(20)  NOT NULL COMMENT '天空岛 / 世界树',
+  `game_uid`         VARCHAR(20)  NOT NULL COMMENT '游戏 UID',
+  `server`           VARCHAR(20)  NOT NULL COMMENT '服务器分区（如 一区 / 二区）',
   `game_nickname`    VARCHAR(50)  NOT NULL,
-  `skill_tags`       JSON         NULL COMMENT '["深渊","日常"]',
+  `skill_tags`       JSON         NULL COMMENT '["副本","日常"]',
   `rating`           DECIMAL(3,2) NOT NULL DEFAULT 5.00,
   `finished_count`   INT          NOT NULL DEFAULT 0,
   `abandoned_count`  INT          NOT NULL DEFAULT 0,
@@ -74,7 +74,7 @@ CREATE TABLE `category` (
 CREATE TABLE `service_item` (
   `id`           BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
   `category_id`  INT UNSIGNED    NOT NULL,
-  `name`         VARCHAR(80)     NOT NULL COMMENT '如：深渊12层满星（含配队）',
+  `name`         VARCHAR(80)     NOT NULL COMMENT '如：高难副本满星（含配队）',
   `description`  TEXT            NULL,
   `price`        DECIMAL(10,2)   NOT NULL,
   `duration_min` INT             NOT NULL DEFAULT 60 COMMENT '预计分钟数',

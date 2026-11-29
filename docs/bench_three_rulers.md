@@ -1,7 +1,7 @@
 # 三把尺子：26 秒、237 QPS 和 3 条失联连接
 
 > 一次压测，我测出三种"系统有病"。最后发现，两次病在尺子上。
-> 项目：teyvat-guild（FastAPI + MySQL 8.4 + Redis + SQLAlchemy 2.x 异步）
+> 项目：adventurer-guild（FastAPI + MySQL 8.4 + Redis + SQLAlchemy 2.x 异步）
 > 机器：i7-14650HX / 16 核 24 线程 / Windows 11 / Python 3.13
 > 日期：2026-11-17
 

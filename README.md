@@ -1,6 +1,6 @@
-# 提瓦特冒险家协会 · 委托服务平台
+# 冒险家委托平台
 
-业务骨架对标黑马「苍穹外卖」，把外卖配送换成原神世界观的委托服务：玩家下单 → 支付 → 冒险家抢单 → 交付 → 验收 → 超时自动结算 → 评价。
+业务骨架对标黑马「苍穹外卖」，把外卖配送换成游戏世界的委托服务：玩家下单 → 支付 → 冒险家抢单 → 交付 → 验收 → 超时自动结算 → 评价。
 
 **用 Python 重写而非照抄 Java**，重点不在功能覆盖，而在订单状态机、抢单并发与事务边界的正确性。项目已可用 Docker Compose 一键部署，前后端均已接线。
 
@@ -109,7 +109,7 @@ docker compose up -d --build
 生产栈三个服务：`mysql`（仅 compose 内网）、`redis`（仅内网）、`backend`（`expose: 8000`，不占宿主端口）、`frontend`（Nginx 托管静态并反代 `/api`）。宿主端口由 `.env` 的 `HTTP_PORT` 控制，默认 80；与同机其他项目共存时可改成别的。
 
 - 容器启动流程在 `docker-entrypoint.sh`：等库就绪 → `alembic upgrade head` → uvicorn。
-- 健康检查：`GET /` 返回 `{"status":"ok","service":"teyvat-guild"}`。
+- 健康检查：`GET /` 返回 `{"status":"ok","service":"adventurer-guild"}`。
 - 管理员账号由 `scripts/promote_admin.py` 提升（公开注册接口不接受 `role="admin"`）。
 - 改了后端源码后需 `docker compose up -d --build backend` 重建镜像，否则容器里还是旧代码。
 

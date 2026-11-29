@@ -14,7 +14,7 @@ const visible = computed({
 
 const categories = ref([])
 const items = ref([])
-const form = reactive({ game_uid: '', server: '天空岛', remark: '' })
+const form = reactive({ game_uid: '', server: '一区', remark: '' })
 const loading = ref(false)
 
 // 数量表：{ [service_item_id]: 数量 }
@@ -88,8 +88,8 @@ async function submit() {
       </el-form-item>
       <el-form-item label="服务器">
         <el-select v-model="form.server" style="width: 200px">
-          <el-option value="天空岛" />
-          <el-option value="世界树" />
+          <el-option value="一区" />
+          <el-option value="二区" />
         </el-select>
       </el-form-item>
       <el-form-item label="备注">

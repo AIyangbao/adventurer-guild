@@ -13,7 +13,7 @@ function onLogout() {
 <template>
   <el-container>
     <el-header class="topbar">
-      <div class="brand" @click="router.push('/')">提瓦特冒险家协会</div>
+      <div class="brand" @click="router.push('/')">冒险家委托平台</div>
       <nav class="nav">
         <router-link to="/">委托大厅</router-link>
         <router-link to="/adventurers">冒险家名录</router-link>

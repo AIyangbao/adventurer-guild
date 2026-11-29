@@ -1,7 +1,7 @@
 # 并发抢单压测报告（bench_accept）
 
 > 目标：验证「同一委托被 N 个冒险家并发抢夺时，只有 1 个成功」这一不变量在真实数据库 + 真实 HTTP 下成立。
-> 项目：teyvat-guild（FastAPI + MySQL 8.4 + SQLAlchemy 2.x 异步）
+> 项目：adventurer-guild（FastAPI + MySQL 8.4 + SQLAlchemy 2.x 异步）
 > 日期：2026-10-27（手工重置版） / 2026-10-28（全链路版）
 
 ---
